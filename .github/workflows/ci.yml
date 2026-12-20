@@ -22,7 +22,22 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Юнит-тесты
+      - name: Юнит-тесты, API-тесты и smoke-проверка
         run: python -m unittest discover -s tests -v
-      - name: Smoke-запуск утилиты
+      - name: Smoke-запуск утилиты диагностики
         run: python tools/bugreport.py --no-git
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Настройка Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Проверка синтаксиса JS
+        run: |
+          node --check pulseboard/web/core.js
+          node --check pulseboard/web/app.js
+      - name: Тесты JS-логики
+        run: node --test tests/web_core.test.js

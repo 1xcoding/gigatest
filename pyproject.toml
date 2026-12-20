@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pulseboard"
+version = "1.0.0"
+description = "Локальная канбан-доска с учётом времени, статистикой и REST API на стандартной библиотеке Python"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "1xcoding" }]
+keywords = ["kanban", "productivity", "time-tracking", "sqlite", "stdlib"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Web Environment",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Office/Business",
+]
+
+[project.scripts]
+pulseboard = "pulseboard.cli:main"
+
+[tool.setuptools]
+packages = ["pulseboard"]
+
+[tool.setuptools.package-data]
+pulseboard = ["web/*"]

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Pulseboard — канбан-доска</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app" class="app">
+    <header class="topbar">
+      <div class="topbar-row topbar-main">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <input id="board-title" class="board-title" type="text" aria-label="Название доски" maxlength="200" autocomplete="off" spellcheck="false" title="Нажмите, чтобы изменить название доски">
+        </div>
+        <div class="topbar-actions">
+          <button type="button" id="timer-badge" class="timer-badge" hidden title="Перейти к карточке с активным таймером"></button>
+          <button type="button" id="btn-stats" class="btn">Статистика</button>
+          <button type="button" id="btn-activity" class="btn">Активность</button>
+          <button type="button" id="btn-export" class="btn">Экспорт</button>
+          <button type="button" id="btn-import" class="btn">Импорт</button>
+          <input type="file" id="import-file" accept=".json,application/json" hidden>
+        </div>
+      </div>
+      <div class="topbar-row topbar-filters" role="search" aria-label="Поиск и фильтры">
+        <label class="field field-search">
+          <span class="visually-hidden">Поиск по карточкам</span>
+          <input type="search" id="filter-query" class="input" placeholder="Поиск: название, описание, теги" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="field">
+          <span class="field-caption">Приоритет</span>
+          <select id="filter-priority" class="input">
+            <option value="">Все</option>
+            <option value="high">Высокий</option>
+            <option value="medium">Средний</option>
+            <option value="low">Низкий</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="field-caption">Тег</span>
+          <select id="filter-tag" class="input">
+            <option value="">Все</option>
+          </select>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="filter-overdue">
+          <span>Только просроченные</span>
+        </label>
+        <button type="button" id="btn-reset-filters" class="btn btn-ghost" hidden>Сбросить фильтры</button>
+      </div>
+    </header>
+
+    <main id="board" class="board" aria-label="Колонки доски"></main>
+
+    <div id="loading" class="state-message" role="status">Загрузка доски…</div>
+
+    <footer class="hintbar">
+      Подсказка: карточки можно перетаскивать мышью или перемещать с клавиатуры (Tab до карточки, затем Alt+стрелки).
+      Enter на карточке — изменить, Delete — удалить.
+    </footer>
+  </div>
+
+  <div id="toasts" class="toasts" aria-live="polite" aria-atomic="false"></div>
+  <div id="modal-root"></div>
+
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
