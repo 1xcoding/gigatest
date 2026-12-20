@@ -1,0 +1,52 @@
+name: Баг-репорт
+description: Сообщить об ошибке в утилите или репозитории
+title: "[Баг]: "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо, что помогаете сделать репозиторий лучше. Чем точнее описание, тем быстрее найдётся причина.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: Что случилось
+      description: Опишите, что вы делали и что пошло не так.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Ожидаемое поведение
+      description: Что, по вашему мнению, должно было произойти.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Шаги воспроизведения
+      placeholder: |
+        1. Запустить `python tools/bugreport.py`
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Диагностика
+      description: Вставьте вывод `python tools/bugreport.py`. Утилита не читает переменные окружения и заменяет путь домашней папки на `~`.
+      render: markdown
+  - type: input
+    id: version
+    attributes:
+      label: Версия или коммит
+      placeholder: "main @ abc1234"
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Проверки
+      options:
+        - label: Я поискал похожие Issues и не нашёл дубликат
+          required: true
+        - label: Проблема воспроизводится на последнем коммите ветки main
+          required: false

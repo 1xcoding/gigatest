@@ -1,0 +1,27 @@
+name: Вопрос
+description: Задать вопрос по использованию или по устройству репозитория
+title: "[Вопрос]: "
+labels: ["question", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Можно писать на русском или английском — ответ будет на языке обращения.
+  - type: textarea
+    id: question
+    attributes:
+      label: Вопрос
+      description: Сформулируйте вопрос как можно конкретнее.
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: Что уже пробовали
+      description: Команды, которые запускали, и что получилось.
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Диагностика (если вопрос связан с запуском)
+      description: Вывод `python tools/bugreport.py`.
+      render: markdown
